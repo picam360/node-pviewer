@@ -356,6 +356,15 @@ function main() {
                             case "turn_left":
                                 req = `REQ TURN_LEFT [${s0.toFixed(0)},${s1.toFixed(0)}] ${VALID_MS.toFixed(0)}`;
                                 break;
+                            case "trigger_on":
+                                req = `REQ TRIGGER_ON`;
+                                break;
+                            case "trigger_off":
+                                req = `REQ TRIGGER_OFF`;
+                                break;
+                            case "trigger_shot":
+                                req = `REQ TRIGGER_SHOT`;
+                                break;
                         }
                         m_msg_queue.push(req + "\n");
                         break;
