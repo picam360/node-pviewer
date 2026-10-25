@@ -1,11 +1,13 @@
 {
     "base" : "20mp-stereo",
     "params" : {
-        "dealer.def" : "dup name=dup_20mp_stereo ! pcuda_predebayer rgb_gain=@APP.RGB_GAIN@ rgb_gamma=2.4 ! pcuda_debayer debayer=i420 debalgo=malvar sh=0 ! memcpy ! par name=par ! recorder path=/mnt/data-ssd/@FIRST_STORED_TIME@/@TIME_STAMP@.pif pif_split=1",
-        "par.in0" : "v4l2_tegra_encoder name=encoder",
-        "par.in1" : "v4l2_tegra_encoder name=encoder",
+        "dealer.def" : "dup name=dup_20mp_stereo ! pcuda_predebayer rgb_gain=@APP.RGB_GAIN@ rgb_gamma=2.4 ! pcuda_debayer ! branch ! sampler interval=10 ! pcuda_remapper name=remapper edge_r=\"0.1\" s=1024x512",
+        "branch.br0" : "memcpy ! par name=par ! recorder path=/mnt/data-ssd/@FIRST_STORED_TIME@/@TIME_STAMP@.pif pif_split=1",
+        "branch.br0.par.in0" : "v4l2_tegra_encoder name=encoder fps=@APP.FPS@ br=@RECORDER.BITRATE_KBPS@",
+        "branch.br0.par.in1" : "v4l2_tegra_encoder name=encoder fps=@APP.FPS@ br=@RECORDER.BITRATE_KBPS@",
     },
     "replacements" : {
         "@APP.FPS@" : "20",
+        "@RECORDER.BITRATE_KBPS@" : "16000",
     }
 }

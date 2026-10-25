@@ -294,6 +294,7 @@ async.waterfall([
 			config_json += "        \"plugins/mjpeg_decoder_st.so\",\n";
 			config_json += "        \"plugins/mux_st.so\",\n";
 			config_json += "        \"plugins/par_st.so\",\n";
+			config_json += "        \"plugins/branch_st.so\",\n";
 			//config_json += "        \"plugins/demux_st.so\",\n";
 			config_json += "        \"plugins/oal_capture_st.so\",\n";
 			config_json += "        \"plugins/oal_player_st.so\",\n";
