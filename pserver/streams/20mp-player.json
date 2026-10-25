@@ -1,8 +1,10 @@
 {
     "def" : "dealer name=dealer_play ! v4l2_tegra_encoder name=encoder fps=@APP.FPS@ br=@APP.BITRATE_KBPS@ preset=ultrafast",
     "params" : {
-        "dealer_play.def" : "recorder mode=play path=@APP.PATH@ ! pcuda_remapper name=remapper debalgo=malvar debayer=I420 sh=0 rgb_gain=@APP.RGB_GAIN@ gamma=2.2 ho=1 edge_r=\"0.2\" s=@APP.SIZE@ n_vstreams=@APP.N_STREAMS@",
-#        "dealer_play.def" : "drecorder mode=play path=@APP.PATH@ ! pcuda_remapper name=remapper debalgo=linear debayer=I420 sh=10 rgb_gain=@APP.RGB_GAIN@ gamma=2.2 ho=1 edge_r=\"0.2\" s=@APP.SIZE@ n_vstreams=@APP.N_STREAMS@",
+#        "dealer_play.def" : "recorder mode=play path=@APP.PATH@ repeat=1 ! pcuda_remapper name=remapper debalgo=malvar debayer=I420 sh=0 rgb_gain=@APP.RGB_GAIN@ gamma=2.2 ho=1 edge_r=\"0.2\" s=@APP.SIZE@ n_vstreams=@APP.N_STREAMS@",
+        "dealer_play.def" : "recorder mode=play path=@APP.PATH@ repeat=1 ! par name=par ! pcuda_remapper name=remapper debalgo=linear debayer=I420 sh=10 rgb_gain=@APP.RGB_GAIN@ gamma=2.2 ho=1 edge_r=\"0.2\" s=@APP.SIZE@ n_vstreams=@APP.N_STREAMS@",
+        "par.in0" : "v4l2_tegra_decoder name=decoder",
+        "par.in1" : "v4l2_tegra_decoder name=decoder",
     },
     "replacements" : {
         "@APP.N_STREAMS@" : "1",
@@ -10,6 +12,7 @@
         "@APP.SIZE@" : "2048x1024",
         "@APP.FPS@" : "15",
         "@APP.RGB_GAIN@" : "1.2,1.0,2.7",
-        "@APP.PATH@" : "/mnt/data-ssd/kamigasa",
+        "@APP.PATH@" : "/mnt/data-ssd/test/1792930372.231278/",
+#        "@APP.PATH@" : "/mnt/data-ssd/kamigasa",
     }
 }

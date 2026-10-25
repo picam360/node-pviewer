@@ -1,0 +1,8 @@
+{
+    "base" : "20mp-stereo",
+    "params" : {
+        "dealer.def" : "dup name=dup_20mp_stereo ! pcuda_predebayer rgb_gain=@APP.RGB_GAIN@ rgb_gamma=2.4 ! memcpy ! recorder path=/mnt/data-ssd/@FIRST_STORED_TIME@/@TIME_STAMP@.pif pif_split=1 ! sampler interval=10 ! pcuda_remapper name=remapper debalgo=malvar debayer=I420 sh=0 rgb_gain=@APP.RGB_GAIN@ gamma=2.2 ho=1 edge_r=\"0.2\" s=@APP.SIZE@ n_vstreams=@APP.N_STREAMS@",
+    },
+    "replacements" : {
+    }
+}

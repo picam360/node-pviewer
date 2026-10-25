@@ -283,6 +283,7 @@ async.waterfall([
 			config_json += "        \"plugins/memcpy_st.so\",\n";
 			config_json += "        \"plugins/pcuda_remapper_st.so\",\n";
 			config_json += "        \"plugins/pcuda_predebayer_st.so\",\n";
+			config_json += "        \"plugins/pcuda_debayer_st.so\",\n";
 			config_json += "        \"plugins/v4l2_capture_st.so\",\n";
 			config_json += "        \"plugins/argus_capture_st.so\",\n";
 			config_json += "        \"plugins/mjpeg_tegra_encoder_st.so\",\n";
@@ -292,6 +293,7 @@ async.waterfall([
 			config_json += "        \"plugins/mjpeg_encoder_st.so\",\n";
 			config_json += "        \"plugins/mjpeg_decoder_st.so\",\n";
 			config_json += "        \"plugins/mux_st.so\",\n";
+			config_json += "        \"plugins/par_st.so\",\n";
 			//config_json += "        \"plugins/demux_st.so\",\n";
 			config_json += "        \"plugins/oal_capture_st.so\",\n";
 			config_json += "        \"plugins/oal_player_st.so\",\n";
