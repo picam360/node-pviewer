@@ -600,7 +600,43 @@ async.waterfall([
 				params = Object.assign(params, pstdef.params || {});
 				replacements = Object.assign(replacements, pstdef.replacements || {});
 			}
+			
+			function resolve_macro_fnc(str) {
+				return str.replace(
+					/@PSERVER\.([a-zA-Z_$][\w$]*)\(([^)]*)\)@/g,
+					(match, myfunc, args) => {
+						if (myfunc === 'GET_LATEST_DIR') {
+							const dirPath = args.trim().replace(/^['"]|['"]$/g, '');
+							const targetDir = path.resolve(dirPath);
 
+							try {
+								const latestDir = fs.readdirSync(targetDir, {
+									withFileTypes: true
+								})
+								.filter(entry => entry.isDirectory())
+								.map(entry => {
+									const fullPath = path.join(targetDir, entry.name);
+
+									return {
+										path: fullPath,
+										mtime: fs.statSync(fullPath).mtimeMs
+									};
+								})
+								.sort((a, b) => b.mtime - a.mtime)[0];
+
+								// Return the latest directory path.
+								return latestDir ? latestDir.path : '';
+							} catch (err) {
+								// Return an empty string if the directory cannot be accessed.
+								return '';
+							}
+						}
+
+						// Keep unknown functions unchanged.
+						return match;
+					}
+				);
+			}
 			function replace(str, replacements){
 				if(!str){
 					return str;
@@ -615,6 +651,7 @@ async.waterfall([
 					}
 					str = new_str;
 				}
+				str = resolve_macro_fnc(str);
 				return str;
 			}
 			def = replace(def, replacements);
