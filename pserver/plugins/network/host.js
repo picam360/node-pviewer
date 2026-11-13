@@ -172,15 +172,29 @@ function init_data_stream(callback) {
                     } else if (value[0] == "frame_fps") {
                         conn.frame_info.fps = value[1];
                         return;
+                    } else if (value[0] == "frame_bitrate") {
+                        conn.frame_info.bitrate = value[1];
+                        return;
                     } else if (value[0] == "stream_mode") {
                         conn.frame_info.stream_mode = value[1];
                         return;
                     } else if (value[0] == "stream_def") {
                         conn.frame_info.stream_def = value[1];
                         return;
-                    } else if (value[0] == "frame_bitrate") {
-                        conn.frame_info.bitrate = value[1];
-                        return;
+                    } else if (value[0] == "stream_params") {
+                        try{
+                            const json_str = decodeURIComponent(value[1]);
+                            conn.frame_info.params = JSON.parse(json_str);
+                        }catch{
+                            conn.frame_info.params = null;
+                        }
+                    } else if (value[0] == "stream_replacements") {
+                        try{
+                            const json_str = decodeURIComponent(value[1]);
+                            conn.frame_info.replacements = JSON.parse(json_str);
+                        }catch{
+                            conn.frame_info.replacements = null;
+                        }
                     } else if (value[0] == "ping") {
                         var status = "<picam360:status name=\"pong\" value=\"" +
                             value[1] +
@@ -217,6 +231,11 @@ function init_data_stream(callback) {
             }
 
             if((conn.frame_info.stream_mode == "vid" || conn.frame_info.stream_mode == "vid+mt")){
+                const pstdef = {
+					"base" : conn.frame_info.stream_def,
+                    "params" : conn.frame_info.params,
+                    "replacements" : conn.frame_info.replacements,
+				};
                 m_plugin_host.build_pstreamer(conn.frame_info.stream_def, (res) => {
                     conn.attr.pst = res.pst;
                     for(var key in res.params) {
