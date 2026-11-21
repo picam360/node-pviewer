@@ -8,6 +8,7 @@ const fs = require("fs");
 const moment = require("moment");
 const sprintf = require('sprintf-js').sprintf;
 const express = require('express');
+const compression = require('compression');
 const cors = require('cors');
 const jsonc = require('jsonc-parser');
 const WebSocket = require("ws");
@@ -39,6 +40,18 @@ function start_webserver(callback) { // start up websocket server
     express_app = express();
 	express_app.use(cors());
 	express_app.use(express.json());
+	express_app.use(compression({
+		filter: (req, res) => {
+			const ext = req.path.split('.').pop().toLowerCase();
+
+			if (req.path === '/' ||
+				['html', 'js', 'mjs', 'wasm', 'data'].includes(ext)) {
+				return compression.filter(req, res);
+			}
+
+			return false;
+		}
+	}));
     http = require('http').Server(express_app);
 	http.keepAliveTimeout = 60000;
 
